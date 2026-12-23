@@ -1,0 +1,3 @@
+﻿name: QQ 聊天角色
+description: 橋接到 QQ 群的聊天智能體。性格/說話方式在 agent.cordis.yml 的 persona 段自定義。
+order: 10

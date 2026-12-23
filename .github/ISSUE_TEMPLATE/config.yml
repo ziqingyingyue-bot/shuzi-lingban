@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 先查文檔（安裝 / 配置 / 排障）
+    url: https://github.com/Derpyu520/qq-bridge/blob/main/docs/README.md
+    about: 文檔索引：每篇一句話說明 + 是否仍然有效。很多問題是配置或版本不匹配，這裡能直接解決。
+  - name: 🔒 報告安全漏洞（私密）
+    url: https://github.com/Derpyu520/qq-bridge/security/advisories/new
+    about: 不要用公開 issue 報漏洞。涉及 token 洩漏、越權、SSRF 等請走私密上報。
+  - name: 🐧 SnowLuma 本身的問題（注入失敗 / 閃退 / 風控）
+    url: https://github.com/SnowLuma/SnowLuma
+    about: 橋接只通過 OneBot v11 與 SnowLuma 通信。原生 hook 掛不上、QQ 被風控屬於上游問題。

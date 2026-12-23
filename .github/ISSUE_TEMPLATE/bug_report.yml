@@ -1,0 +1,125 @@
+name: Bug 報告
+description: 程序行為與預期不符（崩潰、沒反應、發錯消息、報錯）
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報之前請先做兩件事：
+        1. 搜一下已有 issue（本倉庫有 60+ 條開放 issue，重複概率不低）；
+        2. 翻一下 [docs/README.md](https://github.com/Derpyu520/qq-bridge/blob/main/docs/README.md) 裡的排障文檔。
+
+        ⚠️ **這個表單是公開的。** 請刪掉 token、Cookie、真實 QQ 號/群號、本機絕對路徑再提交。
+        安全漏洞不要走這裡，見 [SECURITY.md](https://github.com/Derpyu520/qq-bridge/blob/main/SECURITY.md)。
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: 提交前確認
+      options:
+        - label: 我搜過已有 issue，沒有找到重複
+          required: true
+        - label: 我已刪除日誌裡的 token / Cookie / 真實 QQ 號 / 本機路徑
+          required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 運行模式
+      description: 控制臺裡的當前模式；不確定就選「不確定」
+      options:
+        - chat（一代，純聊天）
+        - simulation（一代仿真）
+        - reserved2（二代仿真）
+        - 不確定
+    validations:
+      required: true
+
+  - type: input
+    id: bridge-version
+    attributes:
+      label: qq-bridge 版本
+      description: "`package.json` 的 `version`，或 release tag"
+      placeholder: v0.2.2-rc1
+    validations:
+      required: true
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 版本
+      description: "`dsh --version` 的輸出，或安裝包的版本號"
+      placeholder: 0.2.2-rc.1
+    validations:
+      required: true
+
+  - type: input
+    id: snowluma-version
+    attributes:
+      label: SnowLuma 版本
+      placeholder: 1.14.20
+    validations:
+      required: false
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js 版本
+      description: "`node -v`"
+      placeholder: v22.13.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 實際發生了什麼
+      description: 現象 + 出現頻率（每次都這樣 / 偶發 / 只在某個群）
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望發生什麼
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 復現步驟
+      description: 越具體越好。如果是消息相關，寫清是群聊還是私聊、有沒有 @ 機器人、是不是二次喚醒
+      placeholder: |
+        1. 啟動 dsh web 與 bridge
+        2. 在群裡發「...」
+        3. 觀察橋接日誌出現 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相關日誌（已脫敏）
+      description: 橋接控制臺輸出 / `~/.dsh` 日誌片段。請刪掉 token、Cookie、真實 QQ 號
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: config
+    attributes:
+      label: 相關配置（已脫敏）
+      description: 只貼與問題有關的那幾段（如 `socialV2`、`webSearch`、`allow`），**不要貼整份 config.json**
+      render: json
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他
+      description: 已嘗試過的排查、懷疑的方向、相關 issue 號
+    validations:
+      required: false

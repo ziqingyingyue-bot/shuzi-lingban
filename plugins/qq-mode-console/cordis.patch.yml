@@ -1,0 +1,11 @@
+# entry 的 **id 必須等於插件註冊的設置命名空間名**（`qq-mode`，見 lib/index.js 的
+# QQMODE_NAMESPACE）。DSH 0.1.7 的 settings.write() 用
+# `configEditor.entries().find((row) => row.options.id === ns)` 定位可寫目標，
+# 再用 `entry.fiber.runtime.Config` 取 schema —— id 與命名空間不同名時，
+# 橋接的「模式寫穿 DSH 設置」會永遠拋 `No configurable plugin entry "qq-mode"`，
+# 模式只在本地生效並在下一次 DSH 輪詢時被覆蓋回滾。
+# `name` 仍然是包名 qq-mode-console，二者職責不同，不能混為一談。
+- insert:
+    - id: qq-mode
+      name: qq-mode-console
+      config: {}

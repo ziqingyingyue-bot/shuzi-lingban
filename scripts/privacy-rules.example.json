@@ -1,0 +1,16 @@
+{
+  "_comment": "本地專用規則模板。複製為 privacy-rules.json 後填寫你自己的真實標識；privacy-rules.json 必須加進 .gitignore（它含你的 QQ 號/路徑）。本模板本身不含真實數據，可以入庫。",
+  "deny": [
+    { "name": "示例：我的管理員 QQ", "pattern": "(?<![0-9])1[0-9]{9}(?![0-9])", "flags": "" },
+    { "name": "示例：我的機器用戶名", "pattern": "C:\\\\Users\\\\<你的用戶名>\\\\", "flags": "i" },
+    { "name": "示例：我的工作盤", "pattern": "D:\\\\<你的目錄>\\\\", "flags": "i" }
+  ],
+  "denyFiles": [
+    "notes/",
+    "*.private.md"
+  ],
+  "allowPaths": [
+    "docs/guides/VOICE.md",
+    "scripts/console-ui-"
+  ]
+}

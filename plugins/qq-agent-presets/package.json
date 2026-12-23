@@ -1,0 +1,18 @@
+{
+  "name": "qq-agent-presets",
+  "version": "0.2.2-rc1",
+  "description": "qq-bridge 的 DSH agent preset bundle：把 qq-chat / qq-chat-v2 作為 @deepseek-ai/dsh-agent-preset 行插入（DSH 0.1.7+ 的 preset 機制），並攜帶兩個 preset 共用的 qq-tool-restrict 安全守衛",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./presets/qq-chat.patch.yml",
+        "./presets/qq-chat-v2.patch.yml"
+      ]
+    }
+  }
+}

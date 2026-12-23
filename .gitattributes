@@ -1,0 +1,14 @@
+# Windows .bat 必須 CRLF：cmd.exe 對 LF-only 批處理有已知怪癖（label/goto 場景），
+# 而 start.bat 的守護循環正是 goto loop。
+#
+# 為什麼用 -text 而不是 eol=crlf：eol=crlf 只保證**檢出時**轉成 CRLF，倉庫 blob
+# 仍是 LF —— GitHub 的 zip 直下/存檔不做任何轉換，拿到的是 LF，導致
+# scripts/test-audit-setup-guards.mjs 對 zip 下載者必然失敗。
+# -text 讓 git 把 .bat 當二進制原樣存取：blob 就是 CRLF ⇒ zip 直下也拿到 CRLF，
+# 任何平臺、任何 git 配置的檢出都一致。
+# 代價：編輯這兩個文件必須手動保持 CRLF —— 這是有意的，上面那條測試就是防 LF 迴歸的守衛。
+*.bat -text
+
+# 自建啟動／診斷腳本與 Windows Script Host：同樣保留原樣 CRLF，避免檢出後被正規化。
+*.cmd -text
+*.vbs -text

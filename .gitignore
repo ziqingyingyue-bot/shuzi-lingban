@@ -1,0 +1,79 @@
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Runtime state and local config (never publish)
+state/
+config.json
+*.log
+*.bak
+*.bak-*
+
+# SnowLuma MCP 的 catalog.js 投影（再分發其內容，見 NOTICE.md §2.2），不得提交
+_snowluma-catalog.json
+
+# Local development / planning / research docs (not part of public project)
+/PROJECT_GUIDE.md
+/ARCH_REVIEW.md
+/DSH_QQ_TOOLS_PLAN.md
+/GEN2_SIMULATION_PLAN.md
+/SOCIAL_MODE_PLAN.md
+/RESEARCH_QQ_MESSAGE_DND.md
+/RESEARCH_SNOWLUMA_EMOJI_STICKER.md
+/SnowLuma功能調研.md
+/真人語感策略.md
+# 花費實測檔案：含個人用量數據，且未被任何公開文檔引用 —— 默認不發佈。
+# （如需公開，刪掉這一行並挪到 docs/ 後從 README 鏈接，避免成為孤兒文件。）
+/TOKEN_COST.md
+
+# 本地模型選型 / 硬件配置調研（內部筆記，無任何公開文檔引用）
+/LOCAL_MODEL_SIZING.md
+
+# 大體積演示視頻（10.93 MB）：改由 Release 附件託管，README 有鏈接。
+# 注意：移除只影響此後提交、--depth 1 克隆與 Release 的 Source zip；
+# 歷史中的舊 blob 仍在，完整 clone 的體積要等歷史重寫後才會下降。
+/assets/project-intro.mp4
+
+# Local one-off dev/debug/patch scripts
+# (machine-specific paths/IDs, or bound to artifacts of a single probe run under state/)
+/scripts/cleanup-probe-sessions.mjs
+/scripts/cleanup-probe-workspaces.mjs
+/scripts/cleanup-test-sessions.mjs
+/scripts/debug-whitelist.mjs
+/scripts/diag-archive.mjs
+/scripts/fix-probe-workspace-title.mjs
+/scripts/patch-qq-chat-v2-collect-memory.mjs
+/scripts/patch-qq-chat-v2-presleep.mjs
+/scripts/patch-qq-chat-v2-stickers.mjs
+/scripts/patch-web-mcp-timeout.mjs
+
+
+# 本機專用的隱私掃描規則（含真實 QQ 號/路徑，不入庫）
+/scripts/privacy-rules.json
+
+# ── 內部文檔保護（修復：忽略規則仍指向舊的根目錄路徑）──────────────────────
+# 上面那批 `/XXX.md` 規則是按**倉庫根目錄**寫的，但這些文檔後來整體挪進了 docs/，
+# 舊規則再也匹配不上 —— 於是"原始開發文檔不進公開倉庫"這條約定靜默失效，privacy-scan
+# 在 docs/ 裡掃出多份含本機真實路徑（含本機用戶名與工作盤路徑）的文件。這裡按新路徑補回。
+# 判斷依據：① 原 .gitignore 已列出的同義文件；② privacy-scan 實測命中真實路徑的文件；
+# ③ 安全審計/發佈計劃這類"寫了怎麼繞過"的內部文檔。
+docs/audits/
+docs/design/
+docs/legacy/
+docs/research/
+docs/qq-bridge-PUBLISH_PLAN.md
+docs/qq-bridge-SECURITY_AUDIT.md
+docs/guides/PROJECT_GUIDE.md
+docs/guides/VOICE.md
+
+# 語音庫（用戶個人音頻素材，config.json 的 socialV2.voice.dir 指向此處）
+audio/
+
+# Vendored SnowLuma runtime: local secrets and generated data never enter version control
+/vendor/snowluma/config/*
+!/vendor/snowluma/config/bootstrap.local.example.cmd
+/vendor/snowluma/data/
+/vendor/snowluma/logs/
+/vendor/snowluma/.tmp/
+/vendor/snowluma/integrity-probe.txt
+/vendor/snowluma/watchdog*
