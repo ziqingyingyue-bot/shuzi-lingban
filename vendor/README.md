@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+
 # vendor 目錄說明
 
 本目錄隨「數字靈伴」（基於 qq-bridge 的本地改版）發佈副本提供第三方運行時及其許可文件，不由 qq-bridge 上游項目或 SnowLumaDevs 背書。

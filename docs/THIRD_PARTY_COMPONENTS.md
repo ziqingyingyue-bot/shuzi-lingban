@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+
 # 第三方組件清單
 
 本清單由「數字靈伴」發佈包內的 `package-lock.json`（lockfileVersion 3）與打包時已安裝組件的 `package.json` 元數據生成，整理日期：2026-12-23。僅列出第三方 npm 包，不含 qq-bridge 上游本身及本地專案自有代碼。

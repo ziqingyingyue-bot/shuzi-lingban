@@ -1,4 +1,5 @@
 @echo off
+rem SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 setlocal
 set "SNOW_DIR=%~dp0"
 if not exist "%SNOW_DIR%.tmp" mkdir "%SNOW_DIR%.tmp"

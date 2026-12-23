@@ -1,3 +1,4 @@
+' SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 ' Launch SnowLuma from this copy's own directory without a console window.
 Option Explicit
 Dim shell, fso, baseDir, command

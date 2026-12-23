@@ -79,6 +79,7 @@ Most detailed documentation is currently in Chinese.
 | Contribute | [Contributing](CONTRIBUTING.md) · [Security baseline](docs/guides/SECURITY_BASELINE.md) |
 | Report a vulnerability | [Security policy](SECURITY.md) |
 | Credits and third-party notices | [Acknowledgements](ACKNOWLEDGEMENTS.md) · [Dependency inventory](docs/THIRD_PARTY_COMPONENTS.md) · [Bundled SnowLuma layout](vendor/README.md) |
+| License scope (noncommercial only) | [License scope](LICENSE-SCOPE.md) · [Noncommercial license text](LICENSE) |
 | Find other documentation | [Documentation index](docs/README.md) |
 
 Develop on `dev` and run the offline suite before submitting a PR:
@@ -96,3 +97,5 @@ npm run test:audit
 - The qq-bridge process does not implement QQ login or its underlying protocol, and does not automatically install, start, or stop the SnowLuma backend. This release includes the official SnowLuma runtime and sanitized custom launch scripts under `vendor/snowluma/`; operators must start and configure it themselves as described in [`vendor/README.md`](vendor/README.md). The client still depends on packages including `@snowluma/sdk`; third-party terms apply separately.
 
 **Original upstream license**: The original upstream qq-bridge code and bundled plugins are released under [PolyForm Noncommercial 1.0.0](LICENSE) for noncommercial use; releases up to and including `v0.2.1-r1` retain their original MIT license. Original copyright and license notices are in [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md). Third-party components remain under their respective original licenses; see [acknowledgements](ACKNOWLEDGEMENTS.md) and the [dependency inventory](docs/THIRD_PARTY_COMPONENTS.md).
+
+**License for original content — noncommercial only**: Independently separable original content of this project—such as the project introduction, installation guide, original acknowledgement prose, dependency inventory arrangement, and custom launch scripts—is copyright of the original authors and provided under **PolyForm Noncommercial License 1.0.0**, for noncommercial use only. The exact file list and boundaries are in [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md), and the full terms are in [`LICENSE`](LICENSE). Upstream code, modified derivative files, the SnowLuma runtime, and third-party packages retain their respective licenses; the combined project may not be used commercially.

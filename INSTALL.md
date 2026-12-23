@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+
 # 數字靈伴 · 安裝渠道與步驟
 
 本文只使用公開下載地址、通用指令與本機佔位符。請使用自己的 QQ 帳號、模型憑據與本機設定；不要把自己填好的 `config.json`、令牌或角色卡提交到倉庫。

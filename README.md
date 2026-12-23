@@ -83,6 +83,7 @@ npm start
 | 參與開發 | [貢獻指南](CONTRIBUTING.md) · [安全基線](docs/guides/SECURITY_BASELINE.md) |
 | 報告安全漏洞 | [安全報告](SECURITY.md) |
 | 查看開源引用與致謝 | [致謝與開源引用](ACKNOWLEDGEMENTS.md) · [第三方組件清單](docs/THIRD_PARTY_COMPONENTS.md) · [SnowLuma 隨包佈局](vendor/README.md) |
+| 查看授權範圍（禁止商用） | [授權範圍](LICENSE-SCOPE.md) · [非商業許可原文](LICENSE) |
 | 查找其他說明 | [文檔索引](docs/README.md) |
 
 開發基於 `dev`，提交 PR 前運行離線迴歸：
@@ -100,3 +101,5 @@ npm run test:audit
 - qq-bridge 橋接進程不實現 QQ 登錄或底層協議，也不會自動安裝、啟停 SnowLuma 後端。本發佈副本在 `vendor/snowluma/` 隨附官方運行時與脫敏自建腳本，需由使用者按 [`vendor/README.md`](vendor/README.md) 自行啟動並配置；當前客戶端仍依賴 `@snowluma/sdk` 等包，第三方組件適用各自條款。
 
 **上游原有許可**：qq-bridge 上游原代碼及隨附插件按 [PolyForm Noncommercial 1.0.0](LICENSE) 發布，限非商業用途；`v0.2.1-r1` 及更早版本沿用其當時的 MIT 許可。原著作權與許可聲明見 [`LICENSE`](LICENSE) 與 [`NOTICE.md`](NOTICE.md)；第三方組件依各自原有許可使用，來源見[致謝](ACKNOWLEDGEMENTS.md)與[第三方組件清單](docs/THIRD_PARTY_COMPONENTS.md)。
+
+**原創部分許可（禁止商用）**：本專案可獨立分割的原創內容（如專案介紹、安裝說明、致謝的原創文字、第三方清單編排與自建啟動腳本）著作權歸本專案原創作者所有，同樣以 **PolyForm Noncommercial License 1.0.0** 提供，**僅限非商業用途**。完整清單與邊界見 [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md)，完整條款見 [`LICENSE`](LICENSE)。上游代碼、修改後的衍生檔案與 SnowLuma 運行時仍依各自原有非商業或其他許可；第三方套件依其原許可，不得將整體專案用於商業用途。

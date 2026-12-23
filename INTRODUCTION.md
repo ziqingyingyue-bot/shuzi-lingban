@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+
 # 數字靈伴 · 專案介紹
 
 > 不只回覆訊息，而是學著在對話裡好好存在。
