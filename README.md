@@ -1,6 +1,6 @@
 # 數字靈伴
 
-[English](README.en.md) · [專案介紹](INTRODUCTION.md) · [安裝指南](docs/guides/DSH_SETUP.md) · [上游問題反饋](https://github.com/Derpyu520/qq-bridge/issues)
+[English](README.en.md) · [專案介紹](INTRODUCTION.md) · [安裝渠道與步驟](INSTALL.md) · [DSH 指南](docs/guides/DSH_SETUP.md) · [上游問題反饋](https://github.com/Derpyu520/qq-bridge/issues)
 
 > 不只回覆訊息，而是學著在對話裡好好存在。
 
@@ -41,65 +41,43 @@ QQ ↔ SnowLuma ↔ 數字靈伴（qq-bridge 核心）↔ DeepSeek Harness ↔ �
 | 個人助手 | `closed-agent` 僅限管理員私聊，可使用完整 DSH 工具；請謹慎開啟 |
 | 本地管理 | 控制臺切換模式、管理白名單與審批、查看日誌和模型用量 |
 
-## 快速開始
+## 安裝渠道
 
-準備好 **Windows 10 / 11、Node.js ≥ 22.13**（與 DSH 0.2.2 同機部署需 ≥24.9），以及以下兩個獨立運行的服務：
+| 渠道 | 入口 | 說明 |
+| --- | --- | --- |
+| **GitHub Releases（推薦下載）** | <https://github.com/ziqingyingyue-bot/shuzi-lingban/releases/latest> | 下載 `shuzi-lingban-v0.2.2-rc1-source.zip` 與 `SHA256SUMS.txt`，核對摘要後解壓 |
+| **GitHub 官方倉庫 Clone** | `git clone https://github.com/ziqingyingyue-bot/shuzi-lingban.git` | 取得最新 `main` 分支，適合開發或追蹤更新 |
+| **GitHub 原始碼頁** | <https://github.com/ziqingyingyue-bot/shuzi-lingban> | 線上閱讀、下載原始碼或提交 issue |
+| **npm 公共依賴來源** | 在專案目錄執行 `npm ci` | 依 `package-lock.json` 還原第三方模組；本專案本身未發佈至 npm |
 
-- **DSH Web**：當前有 `0.2.2-rc.1` 的驗證記錄（上一版為 `0.2.1-rc.2`），其他版本見[兼容範圍](docs/guides/DSH_SETUP.md#兼容範圍)。
-- **SnowLuma**：請自行按[上游文檔](https://github.com/SnowLuma/SnowLuma)安裝、啟動並登錄，開啟 OneBot **WebSocket 服務端**和 **HTTP API**。
-
-### 1. 獲取項目
-
-在 PowerShell 中運行：
-
-```powershell
-git clone https://github.com/Derpyu520/qq-bridge.git
-cd qq-bridge
-npm install
-Copy-Item config.example.json config.json
-```
-
-默認分支 `main` 為正式發佈線；`dev` 用於開發與測試。
-
-### 2. 填寫配置
-
-編輯 `config.json`，至少核對這些字段：
-
-| 字段 | 填寫內容 |
-| --- | --- |
-| `dsh.baseUrl` | DSH Web 地址，默認 `http://127.0.0.1:3080`；模型選擇需與 DSH 中可用的配置一致 |
-| `dsh.provider` / `model` / `reasoningEffort` | 模型提供方、模型名與思考強度；強度可使用 DSH 模型目錄公佈的檔位，設為 `none` 表示不下發該字段、跟隨模型默認 |
-| `snowluma.wsUrl` / `httpUrl` | OneBot WebSocket / HTTP 地址，示例分別為 `ws://127.0.0.1:3001` / `http://127.0.0.1:3000`，不要混用端口 |
-| `snowluma.accessToken` / `homeDir` | 按實際配置填寫令牌與 SnowLuma 安裝目錄；HTTP、WS 令牌不同時，需能從該目錄發現各自令牌 |
-| `ownerQQ` | 你的管理員 QQ 號 |
-| `allow.private` / `allow.groups` | 允許接入的 QQ 號 / 群號；默認空白名單不響應任何會話 |
-
-同機運行時，`dsh.authToken` 通常留空，由橋接使用本機 DSH 憑據完成鑑權。完整配置與連接排查見[安裝指南](docs/guides/DSH_SETUP.md)。
-
-### 3. 安裝 DSH 插件
+完整環境需求、下載驗證、SnowLuma 啟動、設定欄位、DSH 插件接入、升級與隱私注意事項見 **[安裝渠道與步驟 · INSTALL](INSTALL.md)**。以下為最短流程：
 
 ```powershell
+# 方式一：從 Releases 下載並校驗後解壓，進入資料夾
+cd .\數字靈伴
+
+# 方式二：或從 GitHub Clone
+# git clone https://github.com/ziqingyingyue-bot/shuzi-lingban.git
+# cd shuzi-lingban
+
+npm ci
+Copy-Item .\config.example.json .\config.json
 node scripts/setup-dsh.mjs
-```
-
-這一步會把聊天預設和 MCP 工具接入 DSH，**首次安裝也必須執行**。完成後重啟 DSH；使用非 `web` profile 時見[安裝指南](docs/guides/DSH_SETUP.md#安裝步驟)。
-
-### 4. 啟動並測試
-
-```powershell
 npm start
 ```
 
-打開 [本地控制臺](http://127.0.0.1:3100) 並輸入控制臺令牌。自動生成的令牌保存在 `state/console-token`；如果已在 `config.json` 配置 `consoleToken`，則使用該值。啟動日誌不會打印令牌。新裝默認使用二代仿真模式（`reserved2`），會選擇性發言；測試收發時可先切到 `chat`，再從白名單會話發送消息。
-
-Windows 也可雙擊 `start.bat` 以守護模式運行，關閉窗口即停止。
+- 作業系統建議 Windows 10 / 11 x64；橋接需要 Node.js ≥ 22.13，與 DSH 同機時請採 DSH 要求的版本。Release 已隨附官方 SnowLuma `2.4.2` 運行時（`vendor/snowluma/`），但 DSH Web 仍需另行安裝並啟動。
+- 用編輯器填寫**自己的** `config.json`；所有帳號、令牌、群號、模型 key 都只屬於你的本機，不要使用他人的憑據，也不要上傳這個檔案。隨包僅有空白或佔位模板。
+- 啟動 SnowLuma 可先用 `.\vendor\snowluma\start-clean.cmd`，再依 `vendor/README.md` 以自己的帳號登入並開啟 OneBot WebSocket／HTTP。需要 WebUI 初始口令時，只寫入本機環境變數或未入庫的 `vendor/snowluma/config/bootstrap.local.cmd`。
+- `node scripts/setup-dsh.mjs` 首次安裝必須執行，之後重啟 DSH；再以 `npm start`（或雙擊 `start.bat`）啟動橋接。本機控制臺為 `http://127.0.0.1:3100`，令牌由本機自動產生於 `state/console-token` 或使用你自己的設定。
 
 ## 文檔與開發
 
 | 我想…… | 入口 |
 | --- | --- |
 | 先認識數字靈伴、較高擬人度與 Cinder | [專案介紹](INTRODUCTION.md) |
-| 安裝、升級或排查連接 | [DSH 安裝指南](docs/guides/DSH_SETUP.md) |
+| 下載、安裝、設定、升級 | [安裝渠道與步驟](INSTALL.md) |
+| DSH 接入、兼容性與排查 | [DSH 安裝指南](docs/guides/DSH_SETUP.md) |
 | 瞭解模式、權限與管理命令 | [使用規則](RULES.md) |
 | 查看模型用量與費用口徑 | [用量看板](docs/guides/TOKEN_USAGE_CONSOLE.md) |
 | 參與開發 | [貢獻指南](CONTRIBUTING.md) · [安全基線](docs/guides/SECURITY_BASELINE.md) |

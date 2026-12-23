@@ -1,6 +1,6 @@
 # 數字靈伴 (Digital Lingban)
 
-[中文](README.md) · [Introduction](INTRODUCTION.md) · [Setup guide](docs/guides/DSH_SETUP.md) · [Upstream issues](https://github.com/Derpyu520/qq-bridge/issues)
+[中文](README.md) · [Introduction](INTRODUCTION.md) · [Installation channels and steps](INSTALL.md) · [DSH guide](docs/guides/DSH_SETUP.md) · [Upstream issues](https://github.com/Derpyu520/qq-bridge/issues)
 
 **Digital Lingban** is a locally hosted QQ AI companion and group-chat project designed for a relatively high degree of human-likeness in interaction. It connects through the **OneBot v11 interfaces provided by SnowLuma** and forwards message events and AI replies between QQ and [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness).
 
@@ -37,58 +37,33 @@ QQ ↔ SnowLuma ↔ qq-bridge ↔ DeepSeek Harness ↔ Model provider
 | Personal assistant | `closed-agent` grants full DSH tools in owner-only private chats; enable with care |
 | Local management | Console for modes, allowlists, approvals, logs, and model usage |
 
-## Quick start
+## Installation channels
 
-Use **Windows 10 / 11 and Node.js ≥ 22.13** (≥24.9 when DSH 0.2.2 runs on the same machine), with these two services running separately:
+| Channel | Entry | Notes |
+| --- | --- | --- |
+| **GitHub Releases (recommended download)** | <https://github.com/ziqingyingyue-bot/shuzi-lingban/releases/latest> | Download `shuzi-lingban-v0.2.2-rc1-source.zip` and `SHA256SUMS.txt`, verify the digest, then extract |
+| **Official GitHub repository (clone)** | `git clone https://github.com/ziqingyingyue-bot/shuzi-lingban.git` | Track `main` for development or updates |
+| **GitHub source page** | <https://github.com/ziqingyingyue-bot/shuzi-lingban> | Read files online, download source, or open an issue |
+| **Public npm dependencies** | Run `npm ci` in the project directory | Restores third-party modules from `package-lock.json`; this project itself is not published to npm |
 
-- **DSH Web**: validation records cover `0.2.2-rc.1` (previous: `0.2.1-rc.2`). See [compatibility](docs/guides/DSH_SETUP.md#兼容範圍) for other versions.
-- **SnowLuma**: follow the [upstream instructions](https://github.com/SnowLuma/SnowLuma) to install, start, and sign in. Enable its OneBot **WebSocket server** and **HTTP API**.
-
-### 1. Get the project
-
-Run in PowerShell:
-
-```powershell
-git clone https://github.com/Derpyu520/qq-bridge.git
-cd qq-bridge
-npm install
-Copy-Item config.example.json config.json
-```
-
-`main` is the release branch; `dev` is for development and testing.
-
-### 2. Configure
-
-Edit `config.json` and check at least these fields:
-
-| Field | Value |
-| --- | --- |
-| `dsh.baseUrl` | DSH Web address, default `http://127.0.0.1:3080`; select a provider and model available in DSH |
-| `dsh.provider` / `model` / `reasoningEffort` | Provider, model, and reasoning effort; use an effort advertised by the DSH model catalog, or `none` to omit the field and follow the model default |
-| `snowluma.wsUrl` / `httpUrl` | OneBot WebSocket / HTTP addresses, for example `ws://127.0.0.1:3001` / `http://127.0.0.1:3000`; keep the ports separate |
-| `snowluma.accessToken` / `homeDir` | Your token and SnowLuma installation directory; when HTTP and WS use different tokens, the bridge must be able to discover both from that directory |
-| `ownerQQ` | Your administrator QQ ID |
-| `allow.private` / `allow.groups` | Allowed QQ IDs / group IDs; empty allowlists accept no conversations by default |
-
-When running on the same machine, normally leave `dsh.authToken` empty so the bridge authenticates using local DSH credentials. See the [setup guide](docs/guides/DSH_SETUP.md) for details and troubleshooting.
-
-### 3. Install DSH plugins
+The complete Traditional Chinese guide is [`INSTALL.md`](INSTALL.md). Short flow:
 
 ```powershell
+# Option 1: download and verify the Release archive, extract it, then:
+cd .\數字靈伴
+# Option 2: or clone the official repository:
+# git clone https://github.com/ziqingyingyue-bot/shuzi-lingban.git
+# cd shuzi-lingban
+npm ci
+Copy-Item .\config.example.json .\config.json
 node scripts/setup-dsh.mjs
-```
-
-This installs the chat presets and MCP tools into DSH. **It is required for a fresh installation.** Restart DSH afterwards. For profiles other than `web`, see the [setup guide](docs/guides/DSH_SETUP.md#安裝步驟).
-
-### 4. Start and test
-
-```powershell
 npm start
 ```
 
-Open the [local console](http://127.0.0.1:3100) and enter the console token. Automatically generated tokens are stored in `state/console-token`; if `consoleToken` is set in `config.json`, use that value instead. Startup logs do not print the token. New installations default to second-generation simulation (`reserved2`), which speaks selectively; switch to `chat` for an initial message test from an allowed conversation.
-
-On Windows, `start.bat` also runs the bridge with automatic restart. Closing its window stops it.
+- Use Windows 10 / 11 x64 with Node.js ≥ 22.13 (follow DSH requirements when running it on the same machine). Releases bundle the official SnowLuma `2.4.2` runtime under `vendor/snowluma/`; DSH Web is installed separately.
+- Fill `config.json` with **your own** local settings and credentials. Account IDs, tokens, API keys, role cards, and runtime state are never supplied by the project; do not upload them.
+- Start SnowLuma with `.\vendor\snowluma\start-clean.cmd`, sign in with your own account, and enable OneBot WebSocket/HTTP as described in [`vendor/README.md`](vendor/README.md). Supply any WebUI bootstrap password only through your local environment or the ignored `vendor/snowluma/config/bootstrap.local.cmd`.
+- Run `node scripts/setup-dsh.mjs` once, restart DSH, then run `npm start` (or `start.bat`). The local console is `http://127.0.0.1:3100`; its token is generated locally in `state/console-token` or taken from your own config.
 
 ## Documentation and development
 
@@ -97,7 +72,8 @@ Most detailed documentation is currently in Chinese.
 | Task | Documentation |
 | --- | --- |
 | Meet Digital Lingban, its design for human-likeness, and Cinder | [Project introduction (Chinese)](INTRODUCTION.md) |
-| Install, upgrade, or troubleshoot | [DSH setup](docs/guides/DSH_SETUP.md) |
+| Download, install, configure, or upgrade | [Installation channels and steps](INSTALL.md) |
+| Connect DSH, compatibility, or troubleshooting | [DSH setup](docs/guides/DSH_SETUP.md) |
 | Modes, permissions, and commands | [Usage rules](RULES.md) |
 | Model usage and cost estimates | [Usage dashboard](docs/guides/TOKEN_USAGE_CONSOLE.md) |
 | Contribute | [Contributing](CONTRIBUTING.md) · [Security baseline](docs/guides/SECURITY_BASELINE.md) |

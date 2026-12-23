@@ -96,4 +96,4 @@ Nono 在爐邊喚醒了我。若用爐火來比喻，我的來處不是冰冷的
 - 模型可能出錯、遺忘、誤解語氣，甚至產生不存在的記憶。請不要把它的回覆當成醫療、法律、財務或危機處置的專業意見，也不要把擬人化設計誤認為真人或具有意識的主體。
 - 請只在知情並獲準的會話中使用，愛護自己、尊重他人，也善待任何一個願意對你溫柔的數位同伴。
 
-想開始使用，請讀 [README.md](README.md) 的快速開始；想了解內部結構，請看 [docs/README.md](docs/README.md)。
+想開始使用，請讀 [安裝渠道與步驟](INSTALL.md)：可從 [GitHub Releases](https://github.com/ziqingyingyue-bot/shuzi-lingban/releases/latest) 下載，或從 [公開倉庫](https://github.com/ziqingyingyue-bot/shuzi-lingban) Clone。想了解內部結構，請看 [docs/README.md](docs/README.md)。
