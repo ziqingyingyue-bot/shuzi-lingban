@@ -120,3 +120,5 @@ npm run test:audit
 - 保護 `config.json`、`state/` 與控制臺令牌，保持服務僅在本機可訪問。
 - DSH 離線期間的消息隊列僅保存在內存中，每個會話最多 50 條；橋接進程退出後隊列丟失，不保證送達。
 - qq-bridge 橋接進程不實現 QQ 登錄或底層協議，也不會自動安裝、啟停 SnowLuma 後端。本發佈副本在 `vendor/snowluma/` 隨附官方運行時與脫敏自建腳本，需由使用者按 [`vendor/README.md`](vendor/README.md) 自行啟動並配置；當前客戶端仍依賴 `@snowluma/sdk` 等包，第三方組件適用各自條款。
+
+**上游原有許可**：qq-bridge 上游原代碼及隨附插件按 [PolyForm Noncommercial 1.0.0](LICENSE) 發布，限非商業用途；`v0.2.1-r1` 及更早版本沿用其當時的 MIT 許可。原著作權與許可聲明見 [`LICENSE`](LICENSE) 與 [`NOTICE.md`](NOTICE.md)；第三方組件依各自原有許可使用，來源見[致謝](ACKNOWLEDGEMENTS.md)與[第三方組件清單](docs/THIRD_PARTY_COMPONENTS.md)。

@@ -72,4 +72,10 @@
 - **感謝 OneBot 社區制定的 OneBot v11 公開協議**（[協議倉庫](https://github.com/botuniverse/onebot-11)），以及所有撰寫教程、提交問題、審查代碼、報告安全問題、分享部署經驗的社區成員。公開協議與公開討論讓互操作工具不必重複發明輪子。
 - **感謝 Node.js 與 npm 的維護者及開源社區。** 本項目的運行時、安裝與測試，以及隨包收錄的官方 Node.js `24.22.1` Windows 運行時，都依賴你們長期、持續的基礎工作；Node.js 的許可全文見 [`vendor/licenses/Node.js-LICENSE.txt`](vendor/licenses/Node.js-LICENSE.txt)。
 
+## 三、上游原有許可與第三方許可
+
+- **qq-bridge 上游原有代碼**由 Derpyu520 及 qq-bridge 貢獻者依 [PolyForm Noncommercial License 1.0.0](LICENSE) 發布，僅限非商業用途；上游 `v0.2.1-r1` 及更早版本沿用其當時的 MIT 許可。原著作權、許可與 Required Notice 見隨附 [`LICENSE`](LICENSE) 與 [`NOTICE.md`](NOTICE.md)，權利歸原作者及貢獻者所有。
+- **第三方組件**依各自原有許可授權：DeepSeek Harness 及 `@deepseek-ai/*` 為 MIT；MCP TypeScript SDK、js-yaml、Zod 等為 MIT／ISC；Node.js 依其 MIT 風格許可；SnowLuma 為 SnowLumaDevs 的源碼可見非商業許可（非 OSI 開源許可），以隨附 [`vendor/snowluma/EULA.md`](vendor/snowluma/EULA.md) 為準；其餘套件的版本、聲明許可與來源見 [`docs/THIRD_PARTY_COMPONENTS.md`](docs/THIRD_PARTY_COMPONENTS.md)。
+- SnowLuma 運行時、上游代碼及第三方組件仍歸各自權利人所有，並受其原有 EULA 與許可約束。相關名稱與商標歸各自權利人所有。
+
 再次向所有上游作者、開源維護者與社區參與者說一聲：**謝謝你們。**
